@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<title>今日のわが家（見本）</title>
+<meta name="description" content="子育てと家事の「今日やること」を1画面にまとめた見本です。家族はすべて架空です。">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f7d6d">
+<meta name="apple-mobile-web-app-title" content="今日のわが家">
+<meta property="og:type" content="website">
+<meta property="og:title" content="今日のわが家（見本）">
+<meta property="og:description" content="子育てと家事の「今日やること」を1画面に。家族はすべて架空の見本です。">
+<meta property="og:image" content="https://ai-naiseika.github.io/wagaya/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* 今日のわが家（見本）── #43・#44「AI内製化の羅針盤」の見本。
+   作者の家の道具を、架空の家族の予定に置きかえて作り直した。外へ通信しない・チェックはこの端末の中だけ。
+   判定は ../検査_見本.py */
+:root{--ink:#2b2a27;--sub:#6a655d;--accent:#2f7d6d;--bg:#faf6ef;--line:#e7dfd3;--safe:#a8480f;--safebg:#fff1e3;--band:#fff8e6}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:0 auto;padding:0 12px calc(32px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:1;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 0 6px}
+h1{margin:0 0 4px;font-size:14px;color:var(--accent);text-align:center;letter-spacing:.08em}
+h1 small{display:inline;color:var(--sub);font-weight:400;font-size:12px;margin-left:.4em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:0 14px}
+button:disabled{opacity:.4;cursor:default}
+.nav{display:flex;gap:8px;align-items:center}
+.nav button{width:48px;font-size:22px}
+.date{position:relative;flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.date input{position:absolute;inset:0;width:100%;opacity:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.chips button{font-size:14px}
+.band{margin:12px 0 0;padding:10px 12px;border:1px dashed #d9b77a;border-radius:12px;background:var(--band);font-size:13.5px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.band b{color:#8a5a00}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 12px;margin-top:12px}
+.card h2{margin:4px 0;font-size:14px;color:var(--accent);display:flex;justify-content:space-between}
+.card.safe{background:var(--safebg);border-color:#f0c9a2}
+.card.safe h2{color:var(--safe)}
+.row{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.card h2 + .row{border-top:0}
+.row label{flex:1;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;cursor:pointer}
+.row input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--accent)}
+.row input:checked + span{color:var(--sub);text-decoration:line-through}
+small,.note{display:block;color:var(--sub);font-size:13px}
+.plan{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line)}
+.card h2 + .plan{border-top:0}
+.plan b{flex:none;min-width:5.5em;font-variant-numeric:tabular-nums}
+.add{display:flex;gap:8px;padding:8px 0 4px}
+.add input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px}
+.chore{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.card h2 + .chore{border-top:0}
+.chore div{flex:1}
+.chore .soon{color:#8a6100}
+.chore .late{color:var(--safe)}
+summary{min-height:44px;display:flex;align-items:center;color:var(--accent);cursor:pointer;font-size:14px}
+details ol{margin:0 0 8px;padding-left:1.4em;font-size:14px}
+.plan span,.row label > span,small{word-break:keep-all;overflow-wrap:anywhere}
+footer{margin-top:16px;text-align:center;color:var(--sub);font-size:13px}
+footer .terms{margin-top:12px;text-align:left;font-size:11.5px;line-height:1.6}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>今日のわが家<small>見本</small></h1>
+    <div class="nav">
+      <button type="button" id="prev" aria-label="前の日">‹</button>
+      <label class="date"><span id="dateText"></span><input type="date" id="pick" aria-label="日にちを選ぶ"></label>
+      <button type="button" id="next" aria-label="次の日">›</button>
+    </div>
+    <div class="chips">
+      <button type="button" id="goToday">今日にもどる</button>
+      <button type="button" id="typeBtn"></button>
+      <button type="button" id="workBtn"></button>
+    </div>
+  </header>
+  <p class="band"><b>これは見本です。</b>入っているのは、架空の家族（小学3年と保育園の年長の2人）の予定です。学校のお便りの日付は、見本のため、開いた日から数えて置いています。あなたの家の書類や予定をAIに渡すと、あなたの家の版を作ってもらえます。</p>
+  <div id="view"></div>
+  <footer>ぜんぶできなくて大丈夫。子どもの安全がいちばん。<span id="noSave" hidden><br>この開き方では、チェックが残りません。</span>
+    <div class="terms"><b>ご利用にあたって</b>：この見本のご利用は自己責任でお願いします。家族・予定・お便りはすべて架空です。チェックとメモはこの端末の中にだけ残り、外へは送りません。<br><a href="https://ai-naiseika.github.io/">制作：AI内製化工房 MITA ›</a></div>
+  </footer>
+</main>
+<script>
+'use strict';
+// ---- 見本の家族の予定（すべて架空）----
+const BIG = '上の子', SMALL = '下の子';
+// 曜日ごとの迎え（1＝月 … 5＝金）
+const PICKUP = {
+  1: [['17:45', '学童へお迎え ' + BIG], ['18:15', '保育園へお迎え ' + SMALL]],
+  2: [['15:30', BIG + 'が帰宅', '鍵を持たせた日。帰ったら電話をもらう'], ['18:15', '保育園へお迎え ' + SMALL]],
+  3: [['17:45', '学童へお迎え ' + BIG], ['18:15', '保育園へお迎え ' + SMALL]],
+  4: [['15:30', BIG + 'が帰宅', '鍵を持たせた日。帰ったら電話をもらう'], ['18:15', '保育園へお迎え ' + SMALL]],
+  5: [['17:45', '学童へお迎え ' + BIG], ['18:15', '保育園へお迎え ' + SMALL]]
+};
+const LESSONS = {
+  3: [['18:30〜19:30', 'スイミング（' + BIG + '）', '水着・帽子・ゴーグル']],
+  6: [['10:00〜10:40', 'ピアノ（' + SMALL + '）', '連絡ノートを持たせる']]
+};
+// ごみの日：月・木＝燃えるごみ／水＝プラ／第2・第4金曜＝びん・缶
+function gomiOf(k) {
+  const d = dateOf(k), wd = d.getDay(), nth = Math.ceil(d.getDate() / 7);
+  if (wd === 1 || wd === 4) return '燃えるごみ';
+  if (wd === 3) return 'プラスチック';
+  if (wd === 5 && (nth === 2 || nth === 4)) return 'びん・缶';
+  return '';
+}
+// 学校と保育園のお便り（見本のため、開いた日から平日だけを数えた日に置く。土日に学校の用事を置かない）
+const NOTICES = [
+  [1, {todo: ['図工で使う空き箱を、1つ持たせる'], from: '学校のお便り'}],
+  [3, {events: ['保育園 お誕生日会'], todo: ['好きな物を書いたカードを、持たせる'], from: '保育園のお便り'}],
+  [6, {events: ['授業参観 14:00〜（' + BIG + '）'], todo: ['参観のあと学級懇談。迎えは学童へ'], from: '学校のお便り'}],
+  [9, {events: ['学校はお休み（運動会の振替）'], off: true, todo: ['学童は朝から。お弁当を持たせる'], from: '学校のお便り'}]
+];
+const CHORES = [
+  {id: 'toilet', name: 'トイレ掃除（床も）', goal: '2〜3日に1回。無理なら週1回', soon: 3, late: 7},
+  {id: 'bath', name: 'お風呂の大掃除', goal: '2週に1回。無理なら月1回', soon: 14, late: 30, steps: [
+    '浴槽にお湯をためて、小物を入れる', '専用の洗剤を入れて追いだきし、しばらく置く',
+    'お湯を抜く間に、排水口・壁・ふたの周りにカビ取り剤', '浴槽と一緒に流す',
+    '注意：カビ取り剤（塩素系）は、酸性の洗剤と混ぜない。換気する']}
+];
+
+// ---- 日付 ----
+const pad = n => String(n).padStart(2, '0');
+const keyOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const dateOf = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const today = () => keyOf(new Date());
+const shift = (k, n) => { const d = dateOf(k); d.setDate(d.getDate() + n); return keyOf(d); };
+
+// ---- この端末に残す記録（外へは送らない） ----
+const STORE = 'wagaya-sample-v1';
+const S = {done: {}, memo: {}, chores: {}, type: {}, work: {}};
+try { Object.assign(S, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) {}
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(S)); }
+  catch (e) { document.getElementById('noSave').hidden = false; }
+}
+for (const box of [S.done, S.memo, S.type, S.work])
+  for (const k of Object.keys(box)) if (k < shift(today(), -60)) delete box[k];
+
+let view = today();
+let seenToday = today();
+function schoolDay(k, n) {
+  let d = k;
+  while (n > 0) { d = shift(d, 1); const wd = dateOf(d).getDay(); if (wd !== 0 && wd !== 6) n--; }
+  return d;
+}
+const eventOf = k => {
+  for (const [n, ev] of NOTICES) if (schoolDay(seenToday, n) === k) return ev;
+  return {};
+};
+
+// ---- 画面の部品（字は必ず textContent で入れる） ----
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+function card(title, cls) {
+  const c = el('section', 'card' + (cls ? ' ' + cls : ''));
+  c.appendChild(el('h2', '', title));
+  document.getElementById('view').appendChild(c);
+  return c;
+}
+function check(parent, id, text, sub) {
+  const row = el('div', 'row');
+  const label = el('label');
+  const box = el('input');
+  box.type = 'checkbox';
+  box.checked = !!(S.done[view] && S.done[view][id]);
+  box.onchange = () => {
+    const day = S.done[view] = S.done[view] || {};
+    if (box.checked) day[id] = 1; else delete day[id];
+    save();
+  };
+  const span = el('span', '', text);
+  if (sub) span.appendChild(el('small', '', sub));
+  label.append(box, span);
+  row.appendChild(label);
+  parent.appendChild(row);
+  return row;
+}
+function list(title, items, cls) {
+  if (!items.length) return;
+  const c = card(title, cls);
+  for (const [id, text, sub] of items) check(c, id, text, sub);
+}
+function line(parent, time, text, sub) {
+  const p = el('div', 'plan');
+  const span = el('span', '', text);
+  if (sub) span.appendChild(el('small', '', sub));
+  p.append(el('b', '', time), span);
+  parent.appendChild(p);
+}
+
+// ---- 1日の組み立て ----
+function dayInfo(k) {
+  const wd = dateOf(k).getDay();
+  const auto = (wd === 0 || wd === 6 || eventOf(k).off) ? 'off' : 'school';
+  const type = S.type[k] || auto;
+  const work = k in S.work ? S.work[k] : (wd >= 1 && wd <= 5);
+  return {wd, type, work};
+}
+
+function render() {
+  const k = view;
+  const {wd, type, work} = dayInfo(k);
+  const school = type === 'school';
+  const d = dateOf(k);
+  document.getElementById('dateText').textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日（' + '日月火水木金土'[wd] + '）';
+  document.getElementById('pick').value = k;
+  document.getElementById('goToday').hidden = k === today();
+  document.getElementById('typeBtn').textContent = (school ? '学校の日' : '休みの日') + ' ⇄';
+  const workBtn = document.getElementById('workBtn');
+  workBtn.hidden = school;
+  workBtn.textContent = (work ? 'わたしは仕事' : 'わたしは休み') + ' ⇄';
+  document.getElementById('view').textContent = '';
+
+  const ev = eventOf(k);
+  const plan = card(k === today() ? '今日の予定' : 'この日の予定');
+  if (school && wd >= 1 && wd <= 5) for (const [t, who, why] of PICKUP[wd]) line(plan, t, who, why);
+  if (!school && wd >= 1 && wd <= 5) line(plan, '18:15', '保育園へお迎え ' + SMALL);
+  for (const text of ev.events || []) line(plan, '予定', text, ev.from);
+  for (const [t, text, sub] of LESSONS[wd] || []) line(plan, t, text, sub);
+  if (plan.children.length === 1) plan.appendChild(el('p', 'note', '決まった予定はありません。'));
+  const next = eventOf(shift(k, 1));
+  for (const text of [...(next.events || []), ...(next.todo || [])]) line(plan, '明日', text, next.from);
+  list('学校・保育園の連絡', (ev.todo || []).map((text, i) => ['ev' + i, text, ev.from]));
+
+  if (!school && work) {
+    list('仕事の日の前に（安全）', [
+      ['s-care', '子どもを預ける先を決める', '祖父母の家、一時保育、ファミリーサポートなど'],
+      ['s-lunch', '昼ごはんを用意する'],
+      ['s-call', '預け先と、連絡のつく電話番号を確かめる']], 'safe');
+  }
+
+  const morning = [];
+  if (school) {
+    morning.push(['wake', '6:30 起きる・子どもを起こす'], ['breakfast', '7:00 朝ごはん'],
+      ['note', '保育園の連絡帳を書く', '朝の体温・ねむった時間'],
+      ['bring', '持ち物：給食セット・水筒（' + BIG + '）'],
+      ['nursery', '持ち物：着替え・タオル（' + SMALL + '）'],
+      ['leave', '7:50 家を出る', BIG + 'は登校班へ、' + SMALL + 'は保育園へ送る']);
+  } else {
+    morning.push(['breakfast', '朝ごはん']);
+  }
+  const gomi = gomiOf(k);
+  if (gomi) morning.push(['gomi', 'ごみ出し：' + gomi, '朝8時まで']);
+  list('朝', morning);
+  if (!school && !work) list('昼', [['noon', '昼ごはん']]);
+
+  if (school) {
+    list('帰ってきたら', [['bag', '連絡袋とお便りを確認'], ['homework', '宿題をさせて丸つけ'],
+      ['reading', '音読カードに記入'], ['towel', '保育園のタオル・着替えを補充'], ['tomorrow', '明日の持ち物を用意']]);
+    const safety = [];
+    if (wd === 2 || wd === 4) safety.push(['s-key', BIG + 'と、鍵・火・だれか来た時の約束を確認'],
+      ['s-phone', '帰ったら電話をもらう約束をしたか']);
+    safety.push(['s-near', '遅くなりそうな日は、近所の頼れる家に一言']);
+    list('子どもの安全', safety, 'safe');
+    if (wd === 5) list('金曜日', [['wash', '上履き・体育着を洗う'], ['week', '次の週の予定とお便りを確認']]);
+  }
+  if (!school && wd === 0) list('日曜日', [['pack', '上履き・体育着を袋に戻す'], ['futon', '保育園のお昼寝用シーツを用意']]);
+  const night = [['dinner', '夕ごはん'], ['bath', 'お風呂']];
+  const nextGomi = gomiOf(shift(k, 1));
+  if (nextGomi) night.push(['gomi-next', '明日のごみをまとめる：' + nextGomi]);
+  night.push(['bed', '21:00 布団に入る']);
+  list('夜', night);
+  list('いつでも', [['laundry', '洗濯'], ['dishes', '食器を片付ける']]);
+  renderMemo();
+  renderChores();
+}
+
+function renderMemo() {
+  const c = card('この日のメモ・ひとこと');
+  (S.memo[view] || []).forEach(m => {
+    const row = check(c, 'm' + m.id, m.text);
+    const del = el('button', '', '消す');
+    del.type = 'button';
+    del.onclick = () => { S.memo[view] = (S.memo[view] || []).filter(x => x.id !== m.id); save(); render(); };
+    row.appendChild(del);
+  });
+  const form = el('form', 'add');
+  const input = el('input');
+  input.placeholder = '例：少し熱があった';
+  input.maxLength = 80;
+  input.setAttribute('aria-label', 'この日のメモを足す');
+  const btn = el('button', '', '足す');
+  form.append(input, btn);
+  form.onsubmit = e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    (S.memo[view] = S.memo[view] || []).push({id: Date.now(), text});
+    save();
+    render();
+  };
+  c.appendChild(form);
+}
+
+function renderChores() {
+  const c = card('できたら（そうじ）');
+  for (const chore of CHORES) {
+    const dates = S.chores[chore.id] || [];
+    const past = dates.filter(x => x <= view).sort();
+    const last = past[past.length - 1];
+    const days = last ? Math.round((dateOf(view) - dateOf(last)) / 86400000) : null;
+    const row = el('div', 'chore');
+    const text = el('div', '', chore.name);
+    const state = days === null ? 'まだ記録なし' : days === 0 ? 'この日にやりました' : '前回から' + days + '日';
+    const cls = days === null || days < chore.soon ? '' : days < chore.late ? 'soon' : 'late';
+    text.appendChild(el('small', cls, state + (cls === 'soon' ? '・そろそろ' : cls === 'late' ? '・近いうちに' : '')));
+    text.appendChild(el('small', '', chore.goal));
+    const btn = el('button', '', dates.includes(view) ? '取り消す' : 'やった');
+    btn.type = 'button';
+    btn.disabled = view > today();
+    btn.onclick = () => {
+      const set = new Set(dates);
+      if (set.has(view)) set.delete(view); else set.add(view);
+      S.chores[chore.id] = [...set].sort().slice(-10);
+      save();
+      render();
+    };
+    row.append(text, btn);
+    c.appendChild(row);
+    if (chore.steps) {
+      const det = el('details');
+      det.appendChild(el('summary', '', 'お風呂の手順を見る'));
+      const ol = el('ol');
+      for (const s of chore.steps) ol.appendChild(el('li', '', s));
+      det.appendChild(ol);
+      c.appendChild(det);
+    }
+  }
+}
+
+// ---- 操作 ----
+function go(k) { view = k; render(); window.scrollTo(0, 0); }
+document.getElementById('prev').onclick = () => go(shift(view, -1));
+document.getElementById('next').onclick = () => go(shift(view, 1));
+document.getElementById('goToday').onclick = () => go(today());
+document.getElementById('pick').onchange = e => { if (e.target.value) go(e.target.value); };
+document.getElementById('pick').onclick = e => { try { e.target.showPicker(); } catch (err) {} };
+document.getElementById('typeBtn').onclick = () => {
+  S.type[view] = dayInfo(view).type === 'school' ? 'off' : 'school';
+  save();
+  render();
+};
+document.getElementById('workBtn').onclick = () => {
+  S.work[view] = !dayInfo(view).work;
+  save();
+  render();
+};
+// 開いたまま日をまたいだら、新しい「今日」へ
+function rollover() {
+  const now = today();
+  if (now === seenToday) return;
+  const wasToday = view === seenToday;
+  seenToday = now;
+  if (wasToday) view = now;
+  render();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) rollover(); });
+setInterval(rollover, 60000);
+
+render();
+</script>
+</body>
+</html>
