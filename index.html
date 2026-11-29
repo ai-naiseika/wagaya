@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>今日のわが家（見本）</title>
-<meta name="description" content="子育てと家事の「今日やること」を1画面にまとめた見本です。家族はすべて架空です。">
+<meta name="description" content="共働きの家事と子育てを、ふたりで手分けする「今日」の1画面の見本です。家族はすべて架空です。">
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,16 +12,17 @@
 <meta name="apple-mobile-web-app-title" content="今日のわが家">
 <meta property="og:type" content="website">
 <meta property="og:title" content="今日のわが家（見本）">
-<meta property="og:description" content="子育てと家事の「今日やること」を1画面に。家族はすべて架空の見本です。">
+<meta property="og:description" content="共働きの家事と子育てを、ふたりで手分けする「今日」の1画面。家族はすべて架空の見本です。">
 <meta property="og:image" content="https://ai-naiseika.github.io/wagaya/ogp.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-/* 今日のわが家（見本）── #43・#44「AI内製化の羅針盤」の見本。
-   作者の家の道具を、架空の家族の予定に置きかえて作り直した。外へ通信しない・チェックはこの端末の中だけ。
+/* 今日のわが家（見本）── 連載「AI内製化の羅針盤」#44 の見本。
+   作者の家の道具を、架空の共働きの家族に置きかえて作り直した。外へ通信しない・記録はこの端末の中だけ。
+   二人の手分けは、1台の中で「いま押しているのは」を切りかえて体験する形（二台で合わせる仕組みは入れない）。
    判定は ../検査_見本.py */
-:root{--ink:#2b2a27;--sub:#6a655d;--accent:#2f7d6d;--bg:#faf6ef;--line:#e7dfd3;--safe:#a8480f;--safebg:#fff1e3;--band:#fff8e6}
+:root{--ink:#2b2a27;--sub:#6a655d;--accent:#2f7d6d;--me:#2f7d6d;--me-bg:#e6f2ef;--pt:#b4561f;--pt-bg:#fbeadf;--bg:#faf6ef;--line:#e7dfd3;--safe:#a8480f;--safebg:#fff1e3;--band:#fff8e6}
 *{box-sizing:border-box}
 html{color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
@@ -38,7 +39,11 @@ button:disabled{opacity:.4;cursor:default}
 .date input{position:absolute;inset:0;width:100%;opacity:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
 .chips button{font-size:14px}
-.band{margin:12px 0 0;padding:10px 12px;border:1px dashed #d9b77a;border-radius:12px;background:var(--band);font-size:13.5px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.pair{display:flex;gap:8px;margin-top:6px}
+.pair button{flex:1;min-width:0;font-size:13.5px;font-weight:700;padding:0 8px;word-break:keep-all;overflow-wrap:anywhere}
+#whoBtn.me{background:var(--me-bg);border-color:var(--me);color:var(--me)}
+#whoBtn.partner{background:var(--pt-bg);border-color:var(--pt);color:var(--pt)}
+.band{margin:12px 0 0;padding:10px 12px;border:1px dashed #d9b77a;border-radius:12px;background:var(--band);font-size:13.5px;line-height:1.6}
 .band b{color:#8a5a00}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 12px;margin-top:12px}
 .card h2{margin:4px 0;font-size:14px;color:var(--accent);display:flex;justify-content:space-between}
@@ -46,15 +51,23 @@ button:disabled{opacity:.4;cursor:default}
 .card.safe h2{color:var(--safe)}
 .row{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
 .card h2 + .row{border-top:0}
-.row label{flex:1;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;cursor:pointer}
+.row label{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;cursor:pointer}
 .row input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--accent)}
-.row input:checked + span{color:var(--sub);text-decoration:line-through}
+.row input:checked + span > .t{color:var(--sub);text-decoration:line-through}
+.row .by{font-size:12.5px;font-weight:700}
+.row .by.me{color:var(--me)} .row .by.partner{color:var(--pt)}
+.who{flex:none;min-height:40px;padding:0 10px;font-size:12px;border-radius:999px;white-space:nowrap}
+.who.me{background:var(--me-bg);border-color:var(--me);color:var(--me)}
+.who.partner{background:var(--pt-bg);border-color:var(--pt);color:var(--pt)}
+.who.any{color:var(--sub)}
 small,.note{display:block;color:var(--sub);font-size:13px}
 .plan{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line)}
 .card h2 + .plan{border-top:0}
 .plan b{flex:none;min-width:5.5em;font-variant-numeric:tabular-nums}
 .add{display:flex;gap:8px;padding:8px 0 4px}
 .add input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px}
+.tools{display:flex;justify-content:flex-end;padding:4px 0}
+.tools button{font-size:13px;min-height:40px}
 .chore{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
 .card h2 + .chore{border-top:0}
 .chore div{flex:1}
@@ -82,28 +95,41 @@ footer a{color:var(--accent)}
       <button type="button" id="typeBtn"></button>
       <button type="button" id="workBtn"></button>
     </div>
+    <div class="pair">
+      <button type="button" id="whoBtn"></button>
+      <button type="button" id="viewBtn"></button>
+    </div>
   </header>
-  <p class="band"><b>これは見本です。</b>入っているのは、架空の家族（小学3年と保育園の年長の2人）の予定です。学校のお便りの日付は、見本のため、開いた日から数えて置いています。あなたの家の書類や予定をAIに渡すと、あなたの家の版を作ってもらえます。</p>
+  <p class="band"><b>これは見本です。</b>家族も予定も架空です。上の「いま押しているのは」で、わたしとパートナーを切りかえて押してみてください。誰が済ませたかは、責めるためではなく「ありがとう」を言うために残ります。</p>
   <div id="view"></div>
-  <footer>ぜんぶできなくて大丈夫。子どもの安全がいちばん。<span id="noSave" hidden><br>この開き方では、チェックが残りません。</span>
-    <div class="terms"><b>ご利用にあたって</b>：この見本のご利用は自己責任でお願いします。家族・予定・お便りはすべて架空です。チェックとメモはこの端末の中にだけ残り、外へは送りません。<br><a href="https://ai-naiseika.github.io/">制作：AI内製化工房 MITA ›</a></div>
+  <footer>ぜんぶできなくて大丈夫。子どもの安全がいちばん。<span id="noSave" hidden><br>この開き方では、記録が残りません。</span>
+    <div class="terms">見本の家族は、共働きの夫婦と、小学3年・保育園の年長の2人です。お便りの日付は、見本のため、開いた日から数えて置いています。二人のスマホで合わせる仕組みは、この見本には入れていません。<br><b>ご利用にあたって</b>：この見本のご利用は自己責任でお願いします。家族・予定・お便りはすべて架空です。チェックとメモはこの端末の中にだけ残り、外へは送りません。<br><a href="https://ai-naiseika.github.io/">制作：AI内製化工房 MITA ›</a></div>
   </footer>
 </main>
 <script>
 'use strict';
 // ---- 見本の家族の予定（すべて架空）----
 const BIG = '上の子', SMALL = '下の子';
-// 曜日ごとの迎え（1＝月 … 5＝金）
-const PICKUP = {
-  1: [['17:45', '学童へお迎え ' + BIG], ['18:15', '保育園へお迎え ' + SMALL]],
-  2: [['15:30', BIG + 'が帰宅', '鍵を持たせた日。帰ったら電話をもらう'], ['18:15', '保育園へお迎え ' + SMALL]],
-  3: [['17:45', '学童へお迎え ' + BIG], ['18:15', '保育園へお迎え ' + SMALL]],
-  4: [['15:30', BIG + 'が帰宅', '鍵を持たせた日。帰ったら電話をもらう'], ['18:15', '保育園へお迎え ' + SMALL]],
-  5: [['17:45', '学童へお迎え ' + BIG], ['18:15', '保育園へお迎え ' + SMALL]]
+const WHO = {me: 'わたし', partner: 'パートナー', '': 'どちらでも'};
+// 曜日ごとの送り迎え（1＝月 … 5＝金）。[id, 時刻と中身, 添え書き]
+const RIDES = {
+  1: [['r-am', '7:50 保育園へ送る ' + SMALL], ['r-gaku', '17:45 学童へお迎え ' + BIG], ['r-hoiku', '18:15 保育園へお迎え ' + SMALL]],
+  2: [['r-am', '7:50 保育園へ送る ' + SMALL], ['r-home', '15:30 ' + BIG + 'が帰宅', '鍵を持たせた日。帰ったら電話をもらう'], ['r-hoiku', '18:15 保育園へお迎え ' + SMALL]],
+  3: [['r-am', '7:50 保育園へ送る ' + SMALL], ['r-gaku', '17:45 学童へお迎え ' + BIG], ['r-hoiku', '18:15 保育園へお迎え ' + SMALL]],
+  4: [['r-am', '7:50 保育園へ送る ' + SMALL], ['r-home', '15:30 ' + BIG + 'が帰宅', '鍵を持たせた日。帰ったら電話をもらう'], ['r-hoiku', '18:15 保育園へお迎え ' + SMALL]],
+  5: [['r-am', '7:50 保育園へ送る ' + SMALL], ['r-gaku', '17:45 学童へお迎え ' + BIG], ['r-hoiku', '18:15 保育園へお迎え ' + SMALL]]
 };
 const LESSONS = {
   3: [['18:30〜19:30', 'スイミング（' + BIG + '）', '水着・帽子・ゴーグル']],
   6: [['10:00〜10:40', 'ピアノ（' + SMALL + '）', '連絡ノートを持たせる']]
+};
+// はじめの担当（押して変えられる。変えた分はこの端末に残る）
+const ASSIGN = {
+  'r-am': 'partner', 'r-gaku': 'me', 'r-hoiku': 'partner', 'r-home': 'me',
+  note: 'partner', bring: 'me', nursery: 'partner', gomi: 'partner', 'gomi-next': 'partner',
+  bag: 'me', homework: 'me', reading: 'me', towel: 'partner', tomorrow: 'me',
+  dinner: 'me', bath: 'partner', laundry: 'partner', dishes: 'me',
+  wash: 'partner', week: 'me', pack: 'partner', futon: 'partner', 'l-swim': 'me', 'l-piano': 'partner'
 };
 // ごみの日：月・木＝燃えるごみ／水＝プラ／第2・第4金曜＝びん・缶
 function gomiOf(k) {
@@ -127,6 +153,11 @@ const CHORES = [
     'お湯を抜く間に、排水口・壁・ふたの周りにカビ取り剤', '浴槽と一緒に流す',
     '注意：カビ取り剤（塩素系）は、酸性の洗剤と混ぜない。換気する']}
 ];
+const SHOP_SEED = [
+  {id: 1, text: '牛乳', assign: 'me'},
+  {id: 2, text: '食パン', assign: 'partner'},
+  {id: 3, text: '上履き（' + SMALL + '・17cm）', assign: ''}
+];
 
 // ---- 日付 ----
 const pad = n => String(n).padStart(2, '0');
@@ -136,9 +167,10 @@ const today = () => keyOf(new Date());
 const shift = (k, n) => { const d = dateOf(k); d.setDate(d.getDate() + n); return keyOf(d); };
 
 // ---- この端末に残す記録（外へは送らない） ----
-const STORE = 'wagaya-sample-v1';
-const S = {done: {}, memo: {}, chores: {}, type: {}, work: {}};
+const STORE = 'wagaya-sample-v2';
+const S = {done: {}, memo: {}, chores: {}, choreBy: {}, type: {}, work: {}, assign: {}, who: 'me', only: false, shop: null};
 try { Object.assign(S, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) {}
+if (!Array.isArray(S.shop)) S.shop = SHOP_SEED.map(x => Object.assign({}, x));
 function save() {
   try { localStorage.setItem(STORE, JSON.stringify(S)); }
   catch (e) { document.getElementById('noSave').hidden = false; }
@@ -157,6 +189,9 @@ const eventOf = k => {
   for (const [n, ev] of NOTICES) if (schoolDay(seenToday, n) === k) return ev;
   return {};
 };
+const assignOf = id => (id in S.assign ? S.assign[id] : (ASSIGN[id] || ''));
+// 「自分の担当だけ」の時は、相手の担当を隠す（どちらでも、は出す）
+const shown = who => !S.only || who === '' || who === S.who;
 
 // ---- 画面の部品（字は必ず textContent で入れる） ----
 function el(tag, cls, text) {
@@ -171,25 +206,43 @@ function card(title, cls) {
   document.getElementById('view').appendChild(c);
   return c;
 }
-function check(parent, id, text, sub) {
-  const row = el('div', 'row');
+const nextWho = who => who === 'me' ? 'partner' : who === 'partner' ? '' : 'me';
+function whoChip(who, onclick) {
+  const b = el('button', 'who ' + (who || 'any'), '担当：' + WHO[who]);
+  b.type = 'button';
+  b.onclick = onclick;
+  return b;
+}
+// 1行：チェック（誰が済ませたかを残す）＋担当
+function row(parent, text, sub, doneBy, onCheck, who, onWho) {
+  const r = el('div', 'row');
   const label = el('label');
   const box = el('input');
   box.type = 'checkbox';
-  box.checked = !!(S.done[view] && S.done[view][id]);
-  box.onchange = () => {
-    const day = S.done[view] = S.done[view] || {};
-    if (box.checked) day[id] = 1; else delete day[id];
-    save();
-  };
-  const span = el('span', '', text);
+  box.checked = !!doneBy;
+  box.onchange = () => onCheck(box.checked);
+  const span = el('span');
+  span.appendChild(el('span', 't', text));
   if (sub) span.appendChild(el('small', '', sub));
+  if (doneBy) span.appendChild(el('small', 'by ' + doneBy, '✓ 済：' + WHO[doneBy]));
   label.append(box, span);
-  row.appendChild(label);
-  parent.appendChild(row);
-  return row;
+  r.appendChild(label);
+  if (onWho) r.appendChild(whoChip(who, onWho));
+  parent.appendChild(r);
+  return r;
+}
+function check(parent, id, text, sub, noWho) {
+  const day = S.done[view] || {};
+  const by = day[id] === 1 ? 'me' : day[id];
+  return row(parent, text, sub, by, on => {
+    const d = S.done[view] = S.done[view] || {};
+    if (on) d[id] = S.who; else delete d[id];
+    save();
+    render();
+  }, assignOf(id), noWho ? null : () => { S.assign[id] = nextWho(assignOf(id)); save(); render(); });
 }
 function list(title, items, cls) {
+  items = items.filter(([id]) => shown(assignOf(id)));
   if (!items.length) return;
   const c = card(title, cls);
   for (const [id, text, sub] of items) check(c, id, text, sub);
@@ -211,7 +264,7 @@ function dayInfo(k) {
   return {wd, type, work};
 }
 
-function render() {
+function header() {
   const k = view;
   const {wd, type, work} = dayInfo(k);
   const school = type === 'school';
@@ -222,22 +275,40 @@ function render() {
   document.getElementById('typeBtn').textContent = (school ? '学校の日' : '休みの日') + ' ⇄';
   const workBtn = document.getElementById('workBtn');
   workBtn.hidden = school;
-  workBtn.textContent = (work ? 'わたしは仕事' : 'わたしは休み') + ' ⇄';
+  workBtn.textContent = (work ? '大人はみんな仕事' : '家に大人がいる') + ' ⇄';
+  const whoBtn = document.getElementById('whoBtn');
+  whoBtn.textContent = 'いま押しているのは：' + WHO[S.who] + ' ⇄';
+  whoBtn.className = S.who;
+  document.getElementById('viewBtn').textContent = (S.only ? '表示：自分の担当だけ' : '表示：全部') + ' ⇄';
+}
+
+function render() {
+  header();
+  const k = view;
+  const {wd, type, work} = dayInfo(k);
+  const school = type === 'school';
   document.getElementById('view').textContent = '';
 
   const ev = eventOf(k);
   const plan = card(k === today() ? '今日の予定' : 'この日の予定');
-  if (school && wd >= 1 && wd <= 5) for (const [t, who, why] of PICKUP[wd]) line(plan, t, who, why);
-  if (!school && wd >= 1 && wd <= 5) line(plan, '18:15', '保育園へお迎え ' + SMALL);
   for (const text of ev.events || []) line(plan, '予定', text, ev.from);
   for (const [t, text, sub] of LESSONS[wd] || []) line(plan, t, text, sub);
   if (plan.children.length === 1) plan.appendChild(el('p', 'note', '決まった予定はありません。'));
-  const next = eventOf(shift(k, 1));
-  for (const text of [...(next.events || []), ...(next.todo || [])]) line(plan, '明日', text, next.from);
+  const nx = eventOf(shift(k, 1));
+  for (const text of [...(nx.events || []), ...(nx.todo || [])]) line(plan, '明日', text, nx.from);
+
+  if (wd >= 1 && wd <= 5) {
+    const rides = school ? RIDES[wd] : [['r-am', '7:50 保育園へ送る ' + SMALL], ['r-hoiku', '18:15 保育園へお迎え ' + SMALL]];
+    list('送り迎え', rides);
+  }
+  const lessonRides = [];
+  if (wd === 3) lessonRides.push(['l-swim', 'スイミングの送り迎え（' + BIG + '）']);
+  if (wd === 6) lessonRides.push(['l-piano', 'ピアノの送り迎え（' + SMALL + '）']);
+  list('習い事', lessonRides);
   list('学校・保育園の連絡', (ev.todo || []).map((text, i) => ['ev' + i, text, ev.from]));
 
   if (!school && work) {
-    list('仕事の日の前に（安全）', [
+    list('大人がみんな仕事の日（安全）', [
       ['s-care', '子どもを預ける先を決める', '祖父母の家、一時保育、ファミリーサポートなど'],
       ['s-lunch', '昼ごはんを用意する'],
       ['s-call', '預け先と、連絡のつく電話番号を確かめる']], 'safe');
@@ -248,8 +319,7 @@ function render() {
     morning.push(['wake', '6:30 起きる・子どもを起こす'], ['breakfast', '7:00 朝ごはん'],
       ['note', '保育園の連絡帳を書く', '朝の体温・ねむった時間'],
       ['bring', '持ち物：給食セット・水筒（' + BIG + '）'],
-      ['nursery', '持ち物：着替え・タオル（' + SMALL + '）'],
-      ['leave', '7:50 家を出る', BIG + 'は登校班へ、' + SMALL + 'は保育園へ送る']);
+      ['nursery', '持ち物：着替え・タオル（' + SMALL + '）']);
   } else {
     morning.push(['breakfast', '朝ごはん']);
   }
@@ -264,7 +334,7 @@ function render() {
     const safety = [];
     if (wd === 2 || wd === 4) safety.push(['s-key', BIG + 'と、鍵・火・だれか来た時の約束を確認'],
       ['s-phone', '帰ったら電話をもらう約束をしたか']);
-    safety.push(['s-near', '遅くなりそうな日は、近所の頼れる家に一言']);
+    safety.push(['s-near', '二人とも遅くなりそうな日は、近所の頼れる家に一言']);
     list('子どもの安全', safety, 'safe');
     if (wd === 5) list('金曜日', [['wash', '上履き・体育着を洗う'], ['week', '次の週の予定とお便りを確認']]);
   }
@@ -275,21 +345,58 @@ function render() {
   night.push(['bed', '21:00 布団に入る']);
   list('夜', night);
   list('いつでも', [['laundry', '洗濯'], ['dishes', '食器を片付ける']]);
+  renderShop();
   renderMemo();
   renderChores();
+}
+
+function renderShop() {
+  const c = card('買い物（手分け）');
+  c.id = 'shop';
+  for (const it of S.shop) {
+    if (!shown(it.assign)) continue;
+    row(c, it.text, '', it.done || '', on => { it.done = on ? S.who : ''; save(); render(); },
+      it.assign, () => { it.assign = nextWho(it.assign); save(); render(); });
+  }
+  const form = el('form', 'add');
+  const input = el('input');
+  input.type = 'text';
+  input.placeholder = '例：ティッシュ';
+  input.maxLength = 40;
+  input.setAttribute('aria-label', '買う物を足す');
+  const btn = el('button', '', '足す');
+  form.append(input, btn);
+  form.onsubmit = e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    S.shop.push({id: Date.now(), text, assign: ''});
+    save();
+    render();
+  };
+  c.appendChild(form);
+  if (S.shop.some(it => it.done)) {
+    const tools = el('div', 'tools');
+    const clear = el('button', '', '買った物を消す');
+    clear.type = 'button';
+    clear.onclick = () => { S.shop = S.shop.filter(it => !it.done); save(); render(); };
+    tools.appendChild(clear);
+    c.appendChild(tools);
+  }
 }
 
 function renderMemo() {
   const c = card('この日のメモ・ひとこと');
   (S.memo[view] || []).forEach(m => {
-    const row = check(c, 'm' + m.id, m.text);
+    const r = check(c, 'm' + m.id, (m.by ? WHO[m.by] + '：' : '') + m.text, '', true);
     const del = el('button', '', '消す');
     del.type = 'button';
     del.onclick = () => { S.memo[view] = (S.memo[view] || []).filter(x => x.id !== m.id); save(); render(); };
-    row.appendChild(del);
+    r.appendChild(del);
   });
   const form = el('form', 'add');
   const input = el('input');
+  input.type = 'text';
   input.placeholder = '例：少し熱があった';
   input.maxLength = 80;
   input.setAttribute('aria-label', 'この日のメモを足す');
@@ -299,7 +406,7 @@ function renderMemo() {
     e.preventDefault();
     const text = input.value.trim();
     if (!text) return;
-    (S.memo[view] = S.memo[view] || []).push({id: Date.now(), text});
+    (S.memo[view] = S.memo[view] || []).push({id: Date.now(), text, by: S.who});
     save();
     render();
   };
@@ -313,9 +420,10 @@ function renderChores() {
     const past = dates.filter(x => x <= view).sort();
     const last = past[past.length - 1];
     const days = last ? Math.round((dateOf(view) - dateOf(last)) / 86400000) : null;
-    const row = el('div', 'chore');
+    const lastBy = last ? S.choreBy[chore.id + '|' + last] : '';
+    const r = el('div', 'chore');
     const text = el('div', '', chore.name);
-    const state = days === null ? 'まだ記録なし' : days === 0 ? 'この日にやりました' : '前回から' + days + '日';
+    const state = days === null ? 'まだ記録なし' : (lastBy ? WHO[lastBy] + 'が' : '') + (days === 0 ? 'この日にやりました' : days + '日前にやりました');
     const cls = days === null || days < chore.soon ? '' : days < chore.late ? 'soon' : 'late';
     text.appendChild(el('small', cls, state + (cls === 'soon' ? '・そろそろ' : cls === 'late' ? '・近いうちに' : '')));
     text.appendChild(el('small', '', chore.goal));
@@ -324,13 +432,14 @@ function renderChores() {
     btn.disabled = view > today();
     btn.onclick = () => {
       const set = new Set(dates);
-      if (set.has(view)) set.delete(view); else set.add(view);
+      const key = chore.id + '|' + view;
+      if (set.has(view)) { set.delete(view); delete S.choreBy[key]; } else { set.add(view); S.choreBy[key] = S.who; }
       S.chores[chore.id] = [...set].sort().slice(-10);
       save();
       render();
     };
-    row.append(text, btn);
-    c.appendChild(row);
+    r.append(text, btn);
+    c.appendChild(r);
     if (chore.steps) {
       const det = el('details');
       det.appendChild(el('summary', '', 'お風呂の手順を見る'));
@@ -356,6 +465,16 @@ document.getElementById('typeBtn').onclick = () => {
 };
 document.getElementById('workBtn').onclick = () => {
   S.work[view] = !dayInfo(view).work;
+  save();
+  render();
+};
+document.getElementById('whoBtn').onclick = () => {
+  S.who = S.who === 'me' ? 'partner' : 'me';
+  save();
+  render();
+};
+document.getElementById('viewBtn').onclick = () => {
+  S.only = !S.only;
   save();
   render();
 };
